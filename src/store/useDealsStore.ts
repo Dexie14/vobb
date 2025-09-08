@@ -58,7 +58,7 @@ export const useDealsStore = create<State>()(
       },
 
       updateDeal: async (id, patch) => {
-        const res = await api.patch(`/deals/${id}`, patch);
+        const res = await api.put(`/deals/${id}`, patch);
         set((s) => ({
           deals: s.deals.map((d) => (d.id === id ? res.data : d)),
         }));

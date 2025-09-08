@@ -19,16 +19,6 @@
       "stage": "Contacted",
       "createdDate": "2025-08-15T12:30:00.000Z",
       "notes": "Requested quote"
-    },
-    {
-      "id": "74be4080-4093-4020-8919-966c253008d4",
-      "clientId": "c1",
-      "clientName": "Client A",
-      "productId": "p1",
-      "productName": "Product A",
-      "stage": "Contacted",
-      "createdDate": "2025-09-08T12:39:46.223Z",
-      "notes": ""
     }
   ],
   "products": [

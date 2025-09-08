@@ -61,21 +61,30 @@ export function DealModal({ open, onClose, editingDeal }: DealModalProps) {
     );
   }, [editingDeal, reset]);
 
+  const [submitting, setSubmitting] = useState(false);
+
   const onSubmit = async (values: Deal) => {
-    if (editingDeal && editingDeal.id) {
-      await updateDeal(editingDeal.id, {
-        ...editingDeal,
-        ...values,
-        id: editingDeal.id,
-      });
-    } else {
-      await addDeal({
-        ...values,
-        id: crypto.randomUUID(),
-        createdDate: new Date().toISOString(),
-      } as Deal);
+    setSubmitting(true);
+    try {
+      if (editingDeal && editingDeal.id) {
+        await updateDeal(editingDeal.id, {
+          ...editingDeal,
+          ...values,
+          id: editingDeal.id,
+        });
+      } else {
+        await addDeal({
+          ...values,
+          id: crypto.randomUUID(),
+          createdDate: new Date().toISOString(),
+        } as Deal);
+      }
+      onClose();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setSubmitting(false);
     }
-    onClose();
   };
 
   if (!open) return null;
@@ -203,9 +212,14 @@ export function DealModal({ open, onClose, editingDeal }: DealModalProps) {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white"
+              disabled={submitting}
+              className={`px-4 py-2 rounded-lg text-white ${
+                submitting
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-blue-600 hover:bg-blue-700"
+              }`}
             >
-              Save
+              {submitting ? "Saving..." : editingDeal ? "Update" : "Save"}
             </button>
           </div>
         </form>
