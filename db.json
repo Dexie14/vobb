@@ -1,0 +1,62 @@
+{
+  "deals": [
+    {
+      "id": "d_1",
+      "clientId": "c_1",
+      "clientName": "Acme Corp",
+      "productId": "p_1",
+      "productName": "Solar Kit Basic",
+      "stage": "Lead Generated",
+      "createdDate": "2025-08-10T10:00:00.000Z",
+      "notes": "Initial contact via email"
+    },
+    {
+      "id": "d_2",
+      "clientId": "c_2",
+      "clientName": "Beta LLC",
+      "productId": "p_2",
+      "productName": "Solar Kit Pro",
+      "stage": "Contacted",
+      "createdDate": "2025-08-15T12:30:00.000Z",
+      "notes": "Requested quote"
+    },
+    {
+      "id": "74be4080-4093-4020-8919-966c253008d4",
+      "clientId": "c1",
+      "clientName": "Client A",
+      "productId": "p1",
+      "productName": "Product A",
+      "stage": "Contacted",
+      "createdDate": "2025-09-08T12:39:46.223Z",
+      "notes": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "p_1",
+      "name": "Solar Kit Basic"
+    },
+    {
+      "id": "p_2",
+      "name": "Solar Kit Pro"
+    },
+    {
+      "id": "p_3",
+      "name": "Mini-grid"
+    }
+  ],
+  "clients": [
+    {
+      "id": "c_1",
+      "name": "Acme Corp"
+    },
+    {
+      "id": "c_2",
+      "name": "Beta LLC"
+    },
+    {
+      "id": "c_3",
+      "name": "Gamma Enterprises"
+    }
+  ]
+}
