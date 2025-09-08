@@ -10,6 +10,8 @@ export default function DealsPage() {
   const setView = useDealsStore((s) => s.setView);
   const fetchDeals = useDealsStore((s) => s.fetchDeals);
 
+  const { loading } = useDealsStore();
+
   const [openModal, setOpenModal] = useState(false);
   const [editingDeal, setEditingDeal] = useState<Deal | null>(null);
 
@@ -56,8 +58,12 @@ export default function DealsPage() {
       </header>
 
       {/* Content */}
-      <main className="bg-white p-4 rounded-lg shadow-sm">
-        {view === "table" ? (
+      <main className="bg-white p-4 rounded-lg shadow-sm min-h-[300px]">
+        {loading ? (
+          <div className="flex justify-center items-center py-20 text-gray-500">
+            Loading deals...
+          </div>
+        ) : view === "table" ? (
           <DealsTable
             onEdit={(deal) => {
               setEditingDeal(deal);
